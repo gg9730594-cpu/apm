@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathix — Язык программирования для математики и алгебры</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <div class="logo">∑π <span>Mathix</span></div>
+            <div class="nav-links">
+                <a href="#features">Возможности</a>
+                <a href="#playground">Песочница</a>
+                <a href="#install">Установка</a>
+                <a href="https://apm-steel-six.vercel.app/" target="_blank">Пакеты (APM) ↗</a>
+                <a href="https://github.com/gg9730594-cpu/apm" target="_blank">GitHub ↗</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="badge">Версия 2.2 • Open Source</div>
+            <h1>Математика на уровне синтаксиса</h1>
+            <p class="subtitle">
+                <strong>Mathix (.mtx)</strong> — декларативный язык программирования для решения уравнений, 
+                символьной алгебры, геометрии, последовательностей и построения графиков в одну строчку.
+            </p>
+            <div class="hero-actions">
+                <a href="#playground" class="btn-primary">Попробовать в браузере ▶</a>
+                <a href="https://apm-steel-six.vercel.app/" target="_blank" class="btn-secondary">Каталог пакетов APM</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ПРИМЕРЫ ВОЗМОЖНОСТЕЙ -->
+        <section id="features" class="section">
+            <h2>Почему Mathix?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>⚡ Уравнения без лишнего кода</h3>
+                    <p>Пишите уравнения так, как в тетради — язык сам найдёт корни.</p>
+                    <pre><code>var(roots) = find.x(x^2 - 5*x + 6 = 0);
+output.var(roots); // [2, 3]</code></pre>
+                </div>
+
+                <div class="feature-card">
+                    <h3>∫ Символьная алгебра</h3>
+                    <p>Производные, интегралы и упрощение формул на базе SymPy.</p>
+                    <pre><code>var(d) = algebra.derivative("x^3 + 2*x") for x;
+output.var(d); // 3*x^2 + 2</code></pre>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📈 Графики в одну строку</h3>
+                    <p>Мгновенная визуализация функций с автоматической обработкой разрывов.</p>
+                    <pre><code>graph.func(y = sin(x)) in (-6.28, 6.28);</code></pre>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📦 Пакетный менеджер APM</h3>
+                    <p>Устанавливайте готовые модули из облачного реестра одной командой.</p>
+                    <pre><code>// В терминале: python3 apm.py install hypotenuse
+import.module("hypotenuse");</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ОНЛАЙН-ПЕСОЧНИЦА -->
+        <section id="playground" class="section">
+            <div class="section-header">
+                <h2>Интерактивная песочница</h2>
+                <button id="runBtn" class="btn-primary" style="padding: 8px 18px; border: none; cursor: pointer;">Запустить ▶</button>
+            </div>
+            <div class="playground-grid">
+                <div class="box">
+                    <div class="box-header">script.mtx</div>
+                    <textarea id="editor" spellcheck="false">// Попробуйте изменить код и нажать "Запустить ▶"
+output.text("Привет из Mathix!");
+
+var(res) = expression(12 * 5 + 2^4);
+output.var(res);
+
+var(fib) = sequence.fibonacci(8);
+output.var(fib);
+
+var(s) = find.area if p = 20;
+output.var(s);
+
+output.irrational.pi(1, 12);</textarea>
+                </div>
+                <div class="box">
+                    <div class="box-header">Консоль вывода</div>
+                    <pre id="consoleOut">Нажмите «Запустить ▶» для выполнения кода...</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- БЫСТРАЯ УСТАНОВКА -->
+        <section id="install" class="section">
+            <h2>Быстрая установка (macOS / Linux)</h2>
+            <p style="color: #94a3b8; margin-bottom: 16px;">
+                Клонируйте репозиторий и запустите скрипт установки — он настроит интерпретатор <code>mathix</code>, пакетный менеджер <code>apm</code> и расширение для VS Code:
+            </p>
+            <div class="cmd-bar">
+                <code id="installCmd">git clone https://github.com && cd apm && bash install.sh</code>
+                <button id="copyBtn" class="btn-primary" style="padding: 6px 14px; border: none; cursor: pointer;">Копировать</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Mathix Programming Language & APM Registry • Создано Mark Stoliar</p>
+        </div>
+    </footer>
+
+    <script src="playground.js"></script>
+</body>
+</html>

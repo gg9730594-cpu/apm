@@ -38,8 +38,8 @@ function renderPackages(packages) {
                 <p class="pkg-desc">${pkg.description}</p>
             </div>
             <div class="install-cmd">
-                <code>python3 apm.py install ${pkg.name}</code>
-                <button class="copy-btn" onclick="navigator.clipboard.writeText('python3 apm.py install ${pkg.name}');this.textContent='Скопировано!'">Копировать</button>
+                <code>python3 mpm.py install ${pkg.name}</code>
+                <button class="copy-btn" onclick="navigator.clipboard.writeText('python3 mpm.py install ${pkg.name}');this.textContent='Скопировано!'">Копировать</button>
             </div>
         </div>
     `).join('');

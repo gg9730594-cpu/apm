@@ -16,7 +16,7 @@ SEMANTIC_TYPES = {
 }
 
 
-class AAPLValue:
+class MathixValue:
     def __init__(self, value, unit_type='Number'):
         self.value = value
         self.unit_type = unit_type
@@ -96,7 +96,7 @@ def tokenize(code):
     return tokens
 
 
-class AAPLInterpreter:
+class MathixInterpreter:
     def __init__(self):
         self.tokens = list()
         self.pos = 0
@@ -110,15 +110,15 @@ class AAPLInterpreter:
         while self.peek_type() != 'EOF':
             self.parse_statement(local_scope=None)
 
-    def load_aapl_module(self, mod_name):
+    def load_mathix_module(self, mod_name):
         if mod_name in self.imported_modules:
             return
-        mod_dir = Path.home() / ".aapl" / "modules" / mod_name
+        mod_dir = Path.home() / ".mathix" / "modules" / mod_name
         manifest = mod_dir / "module.xml"
         if not manifest.exists():
-            raise ImportError(f"Модуль '{mod_name}' не установлен. Установите через apm.py")
+            raise ImportError(f"Модуль '{mod_name}' не установлен. Установите через mpm.py")
         root = ET.parse(manifest).getroot()
-        entry_file = root.findtext("entry") or "main.aapl"
+        entry_file = root.findtext("entry") or "main.mtx"
         entry_path = mod_dir / entry_file
         if not entry_path.exists():
             raise FileNotFoundError(f"Файл '{entry_file}' не найден в модуле '{mod_name}'")
@@ -178,7 +178,7 @@ class AAPLInterpreter:
             mod_name = self.consume('STRING')
             self.consume('RPAREN')
             self.consume('SEMI')
-            self.load_aapl_module(mod_name)
+            self.load_mathix_module(mod_name)
             return
 
         # 1. Пакетная декларация: {var(x) = 10, var(y) = 25};
@@ -222,7 +222,7 @@ class AAPLInterpreter:
 
                 self.consume('COLON')
                 raw_val = self.parse_value(local_scope)
-                val = raw_val.value if isinstance(raw_val, AAPLValue) else raw_val
+                val = raw_val.value if isinstance(raw_val, MathixValue) else raw_val
 
                 try:
                     if dict_type == 'int':
@@ -243,7 +243,7 @@ class AAPLInterpreter:
 
             self.consume('RBRACE')
             self.consume('SEMI')
-            self.set_var(dict_name, AAPLValue(result_dict, f'Dict<{dict_type}>'), local_scope)
+            self.set_var(dict_name, MathixValue(result_dict, f'Dict<{dict_type}>'), local_scope)
 
         # 4. Объявление функции: function calc(a, b):
         elif tok_type == 'ID' and tok_val == 'function':
@@ -286,15 +286,15 @@ class AAPLInterpreter:
             val = current_obj.value
             try:
                 if target_type == 'int':
-                    new_obj = AAPLValue(int(float(val)), 'Int')
+                    new_obj = MathixValue(int(float(val)), 'Int')
                 elif target_type == 'float':
-                    new_obj = AAPLValue(float(val), 'Float')
+                    new_obj = MathixValue(float(val), 'Float')
                 elif target_type == 'string':
-                    new_obj = AAPLValue(str(val), 'String')
+                    new_obj = MathixValue(str(val), 'String')
                 elif target_type == 'area':
-                    new_obj = AAPLValue(float(val), 'Area')
+                    new_obj = MathixValue(float(val), 'Area')
                 elif target_type == 'volume':
-                    new_obj = AAPLValue(float(val), 'Volume')
+                    new_obj = MathixValue(float(val), 'Volume')
                 else:
                     raise TypeError(f"Неизвестный тип '{target_type}'")
             except ValueError:
@@ -388,9 +388,9 @@ class AAPLInterpreter:
                 self.consume('ASSIGN')
                 raw_val = self.parse_value(local_scope)
                 self.consume('SEMI')
-                val = raw_val.value if isinstance(raw_val, AAPLValue) else raw_val
+                val = raw_val.value if isinstance(raw_val, MathixValue) else raw_val
                 unit = SEMANTIC_TYPES.get(var_name.lower(), 'Number')
-                self.set_var(var_name, AAPLValue(val, unit), local_scope)
+                self.set_var(var_name, MathixValue(val, unit), local_scope)
 
             elif tok_val in self.functions and next_type == 'LPAREN':
                 func_name = self.consume('ID')
@@ -398,7 +398,7 @@ class AAPLInterpreter:
                 args = list()
                 while self.peek_type() != 'RPAREN':
                     arg_val = self.parse_value(local_scope)
-                    args.append(arg_val if isinstance(arg_val, AAPLValue) else AAPLValue(arg_val))
+                    args.append(arg_val if isinstance(arg_val, MathixValue) else MathixValue(arg_val))
                     if self.peek_type() == 'COMMA':
                         self.consume('COMMA')
                 self.consume('RPAREN')
@@ -445,17 +445,17 @@ class AAPLInterpreter:
         self.consume('ASSIGN')
         raw_val = self.parse_value(local_scope)
 
-        val = raw_val.value if isinstance(raw_val, AAPLValue) else raw_val
+        val = raw_val.value if isinstance(raw_val, MathixValue) else raw_val
         if decl_type == 'string':
-            obj = AAPLValue(str(val), 'String')
+            obj = MathixValue(str(val), 'String')
         elif decl_type == 'int':
-            obj = AAPLValue(int(float(val)), 'Int')
+            obj = MathixValue(int(float(val)), 'Int')
         elif decl_type == 'float':
-            obj = AAPLValue(float(val), 'Float')
+            obj = MathixValue(float(val), 'Float')
         else:
             unit = SEMANTIC_TYPES.get(var_name.lower(), 'Number')
-            final_unit = unit if unit != 'Number' else (raw_val.unit_type if isinstance(raw_val, AAPLValue) else 'Number')
-            obj = AAPLValue(val, final_unit)
+            final_unit = unit if unit != 'Number' else (raw_val.unit_type if isinstance(raw_val, MathixValue) else 'Number')
+            obj = MathixValue(val, final_unit)
 
         self.set_var(var_name, obj, local_scope)
 
@@ -656,18 +656,18 @@ class AAPLInterpreter:
     def solve_formula(self, target, given_var, val):
         if target in ('area', 'square_area'):
             if given_var == 'p':
-                return AAPLValue(round((val / 4) ** 2, 4), 'Area')
+                return MathixValue(round((val / 4) ** 2, 4), 'Area')
             elif given_var == 'a':
-                return AAPLValue(round(val ** 2, 4), 'Area')
+                return MathixValue(round(val ** 2, 4), 'Area')
             elif given_var == 'r':
-                return AAPLValue(round(math.pi * (val ** 2), 4), 'Area')
+                return MathixValue(round(math.pi * (val ** 2), 4), 'Area')
             elif given_var == 'd':
-                return AAPLValue(round(math.pi * ((val / 2) ** 2), 4), 'Area')
+                return MathixValue(round(math.pi * ((val / 2) ** 2), 4), 'Area')
         elif target == 'volume':
             if given_var == 'a':
-                return AAPLValue(round(val ** 3, 4), 'Volume')
+                return MathixValue(round(val ** 3, 4), 'Volume')
             elif given_var == 'r':
-                return AAPLValue(round((4 / 3) * math.pi * (val ** 3), 4), 'Volume')
+                return MathixValue(round((4 / 3) * math.pi * (val ** 3), 4), 'Volume')
         raise ValueError(f"Неизвестная формула для '{target}' при '{given_var}'")
 
     def generate_sequence(self, seq_type, args):
@@ -736,7 +736,7 @@ class AAPLInterpreter:
         saved_pos = self.pos
 
         for x in x_vals:
-            plot_scope['x'] = AAPLValue(x, 'Number')
+            plot_scope['x'] = MathixValue(x, 'Number')
             self.pos = expr_start
             try:
                 y = self.parse_math_expr(plot_scope)
@@ -754,7 +754,7 @@ class AAPLInterpreter:
         plt.grid(True, linestyle='--', alpha=0.6)
         plt.xlabel('x')
         plt.ylabel(dep_var)
-        plt.title(f"AAPL Graph: {dep_var}(x) on [{x_min}, {x_max}]")
+        plt.title(f"Mathix Graph: {dep_var}(x) on [{x_min}, {x_max}]")
         plt.show()
 
     def print_irrational(self, const_name, start, end):
@@ -799,20 +799,20 @@ class AAPLInterpreter:
 
 def start_repl():
     print("==========================================================")
-    print("  AAPL (Algebra and Arithmetics Programming Language) v2.1")
-    print("  Введите код AAPL. Для выхода напишите: exit;")
+    print("  Mathix Programming Language v2.1")
+    print("  Введите код Mathix. Для выхода напишите: exit;")
     print("==========================================================")
 
-    interpreter = AAPLInterpreter()
+    interpreter = MathixInterpreter()
     buffer = list()
 
     while True:
         try:
-            prompt = "...  " if buffer else "aapl> "
+            prompt = "...  " if buffer else "mtx> "
             line = input(prompt)
 
             if line.strip().lower() in ('exit', 'exit;', 'quit', 'quit;'):
-                print("Выход из AAPL.")
+                print("Выход из Mathix.")
                 break
 
             if buffer:
@@ -843,7 +843,7 @@ if __name__ == "__main__":
         try:
             with open(filename, 'r', encoding='utf-8') as f:
                 source_code = f.read()
-            interpreter = AAPLInterpreter()
+            interpreter = MathixInterpreter()
             interpreter.execute(source_code)
         except FileNotFoundError:
             print(f"Файл '{filename}' не найден.")

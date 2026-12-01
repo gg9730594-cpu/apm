@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<aapl_module>
+<mathix_module>
     <name>hypotenuse</name>
     <version>1.0.0</version>
     <author>Mark Stoliar</author>
-    <description>Модуль math-pro для языка AAPL</description>
-    <entry>main.aapl</entry>
-</aapl_module>
+    <description>Модуль math-pro для языка Mathix</description>
+    <entry>main.mtx</entry>
+</mathix_module>

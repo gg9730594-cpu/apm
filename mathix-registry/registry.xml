@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mathix_registry>
+    <package name="graphing" version="1.0.0" author="Coder123" url="https://vercel.app/packages/graphing-1.0.0.mtxmodule">Модуль graphing для языка Mathix</package>
+</mathix_registry>
