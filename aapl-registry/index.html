@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAPL Registry — Репозиторий пакетов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <div class="logo">∑π <span>AAPL</span> Registry</div>
+            <p class="subtitle">Официальный репозиторий модулей для Algebra and Arithmetics Programming Language</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск пакетов (например, math, matrix, geometry)...">
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="stats-bar">
+            <span id="pkgCount">Загрузка пакетов из registry.xml...</span>
+            <a href="registry.xml" target="_blank" class="xml-link">Открыть registry.xml ↗</a>
+        </div>
+
+        <div id="packagesGrid" class="packages-grid"></div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>AAPL Package Manager (APM) • Работает на базе XML-манифестов</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

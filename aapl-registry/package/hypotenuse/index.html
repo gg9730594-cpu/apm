@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hypotenuse v1.0.0 — AAPL Registry</title>
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+    <header class="hero" style="padding: 35px 0;">
+        <div class="container" style="text-align: left;">
+            <a href="../../index.html" style="color: #60a5fa; text-decoration: none; font-weight: 600;">← Назад в каталог пакетов</a>
+            <div style="display: flex; align-items: center; gap: 15px; margin-top: 15px;">
+                <h1 style="font-size: 2.2rem;">hypotenuse</h1>
+                <span class="pkg-version">v1.0.0</span>
+            </div>
+            <p class="subtitle" style="margin-bottom: 10px;">Модуль math-pro для языка AAPL</p>
+            <div style="color: #94a3b8; font-size: 0.9rem;">Автор: <strong>Mark Stoliar</strong></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card" style="margin-bottom: 24px;">
+            <h3 style="margin-bottom: 12px;">Установка через APM</h3>
+            <div class="install-cmd">
+                <code>python3 apm.py install hypotenuse</code>
+                <button class="copy-btn" onclick="navigator.clipboard.writeText('python3 apm.py install hypotenuse'); this.textContent='Скопировано!'">Копировать</button>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 24px;">
+            <h3 style="margin-bottom: 12px;">Подключение в коде AAPL</h3>
+            <div class="install-cmd">
+                <code>import.module("hypotenuse");</code>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3>Исходный код модуля (main.aapl)</h3>
+                <a href="../../packages/hypotenuse-1.0.0.aaplmodule" class="copy-btn" style="text-decoration: none;">Скачать .aaplmodule ↓</a>
+            </div>
+            <pre style="background: #0b1120; padding: 16px; border-radius: 8px; overflow-x: auto; color: #e2e8f0; border: 1px solid #334155;"><code>// Модуль geometry_pro
+function hypotenuse(a, b):
+    var(c) = expression(sqrt(a^2 + b^2));
+    output.text("Гипотенуза равна:");
+    output.var(c);</code></pre>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>AAPL Package Manager (APM) • Автоматически сгенерировано при публикации</p>
+        </div>
+    </footer>
+</body>
+</html>

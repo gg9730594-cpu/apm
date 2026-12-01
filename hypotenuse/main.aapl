@@ -1,0 +1,5 @@
+// Модуль geometry_pro
+function hypotenuse(a, b):
+    var(c) = expression(sqrt(a^2 + b^2));
+    output.text("Гипотенуза равна:");
+    output.var(c);

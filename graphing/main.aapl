@@ -1,0 +1,6 @@
+// Модуль graphing
+function main():
+    graph.func(y = sin(x));
+    output.text("Запустилось!");
+
+main();
